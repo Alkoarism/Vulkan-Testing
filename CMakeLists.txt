@@ -18,7 +18,9 @@ file(GLOB HEADERS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*.h)
 find_package(Vulkan REQUIRED)
 
 # Adequacao para compilacao em windows
-find_package(glfw3 3.3 QUIET)
+if(NOT MSVC)
+    find_package(glfw3 3.3 QUIET)
+endif()
 if(NOT glfw3_FOUND)
     include(FetchContent)
     set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
@@ -39,14 +41,11 @@ add_executable(
 )
 
 if(MSVC)
-    # /RTC1 (a CMake Debug default) can't be combined with AddressSanitizer
+    # Trabalhoso demais tentar fazer o MSVC compilar com sanitize
     string(REPLACE "/RTC1" "" CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG}")
     target_compile_options(
         ${APP_NAME} PRIVATE
-        /W4 $<$<CONFIG:Debug>:/fsanitize=address>)
-    target_link_options(
-        ${APP_NAME} PRIVATE
-        $<$<CONFIG:Debug>:/INCREMENTAL:NO>)
+        /W4)
 else()
     target_compile_options(
         ${APP_NAME} PRIVATE

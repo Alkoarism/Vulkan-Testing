@@ -57,7 +57,7 @@ int main (void){
     // Disable resize function (for now)
     glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
 
-    GLFWwindow* window = glfwCreateWindow(WINDOW_HEIGHT, WINDOW_WIDTH, varWINDOW_NAME, NULL, NULL);
+    GLFWwindow* window = glfwCreateWindow(WINDOW_WIDTH, WINDOW_HEIGHT, varWINDOW_NAME, NULL, NULL);
     if (!window){
         // Window or OpenGL / Vulkan context creation failed
         fprintf(stderr, "ERROR::GLFW::GLFWwindow(Window creation failed!)\n");
